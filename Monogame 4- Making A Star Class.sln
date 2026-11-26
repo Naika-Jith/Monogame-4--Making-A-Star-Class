@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37827.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monogame 4- Making A Star Class", "Monogame 4- Making A Star Class\Monogame 4- Making A Star Class.csproj", "{5BEDABDD-3DCE-4FDF-ABDA-D73143E0CE68}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5BEDABDD-3DCE-4FDF-ABDA-D73143E0CE68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5BEDABDD-3DCE-4FDF-ABDA-D73143E0CE68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5BEDABDD-3DCE-4FDF-ABDA-D73143E0CE68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5BEDABDD-3DCE-4FDF-ABDA-D73143E0CE68}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {86A1CD20-C9E4-4013-A86A-998F8C9096B4}
+	EndGlobalSection
+EndGlobal
