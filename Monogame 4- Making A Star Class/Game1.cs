@@ -1,7 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Monogame_4_Making_A_Star_Class;
 using System;
+using System.Collections.Generic;
+
 
 namespace Monogame_4__Making_A_Star_Class
 {
@@ -17,7 +20,10 @@ namespace Monogame_4__Making_A_Star_Class
 
         Rectangle window;
 
-      
+        Random generator;
+
+        Star star1;
+
 
         public Game1()
         {
@@ -38,7 +44,9 @@ namespace Monogame_4__Making_A_Star_Class
 
             shipRect = new Rectangle(50, 250, 150, 40);
 
-            Random generator = new Random();
+             Random generator = new Random();
+
+            star1 = new Star(starTexture, new Rectangle(100, 100, -2, 2), new Vector2(-2, 0));
 
 
             base.Initialize();
@@ -49,6 +57,12 @@ namespace Monogame_4__Making_A_Star_Class
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             // TODO: use this.Content to load your game content here
+
+            shipTexture = Content.Load<Texture2D>("Images/enterprise");
+            starTexture = Content.Load<Texture2D>("Images/circle");
+           
+            
+
         }
                            
         protected override void Update(GameTime gameTime)
@@ -58,6 +72,8 @@ namespace Monogame_4__Making_A_Star_Class
 
             // TODO: Add your update logic here
 
+            star1.Update();
+
             base.Update(gameTime);
         }
 
@@ -66,6 +82,14 @@ namespace Monogame_4__Making_A_Star_Class
             GraphicsDevice.Clear(Color.Black);
 
             // TODO: Add your drawing code here
+
+            _spriteBatch.Begin();
+
+            star1.Draw(_spriteBatch);
+            _spriteBatch.Draw(shipTexture, shipRect, Color.White); 
+
+            _spriteBatch.End();
+
 
 
 
