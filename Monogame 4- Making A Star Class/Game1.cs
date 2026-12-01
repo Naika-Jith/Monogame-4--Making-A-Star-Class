@@ -24,6 +24,11 @@ namespace Monogame_4__Making_A_Star_Class
 
         Star star1;
 
+        List<Star> stars;
+
+     //****** OPTION 2 FOR (KEEPING THE STARS COMING)
+     //IS COMMENTED OUT ******
+
 
         public Game1()
         {
@@ -46,11 +51,30 @@ namespace Monogame_4__Making_A_Star_Class
 
              Random generator = new Random();
 
-            star1 = new Star(starTexture, new Rectangle(100, 100, -2, 2), new Vector2(-2, 0));
 
 
-            base.Initialize();
+            base.Initialize();  //is where textures are loaded.
+                                //we can't give our Star class a texture
+                                //until the textures are loaded.
+
+            star1 = new Star(starTexture, new Rectangle(100, 100, 2, 2), new Vector2(-2, 0));
+
+            stars = new List<Star>();
+            for (int i = 0; i < 150; i++)
+            {
+                int x, y;
+                x = generator.Next(window.Width);
+                y = generator.Next(window.Height);
+                Rectangle star = new Rectangle(x, y, 3, 3);
+                stars.Add(new Star(starTexture, star, new Vector2(-2, 0)));
+
+            } 
+            
         }
+
+
+
+       
 
         protected override void LoadContent()
         {
@@ -72,7 +96,12 @@ namespace Monogame_4__Making_A_Star_Class
 
             // TODO: Add your update logic here
 
-            star1.Update();
+            star1.Update(window);
+
+            foreach (Star star in stars)
+            {
+                star.Update(window);
+            }
 
             base.Update(gameTime);
         }
@@ -86,6 +115,8 @@ namespace Monogame_4__Making_A_Star_Class
             _spriteBatch.Begin();
 
             star1.Draw(_spriteBatch);
+            foreach (var star in stars)
+                star.Draw(_spriteBatch);
             _spriteBatch.Draw(shipTexture, shipRect, Color.White); 
 
             _spriteBatch.End();

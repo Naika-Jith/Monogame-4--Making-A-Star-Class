@@ -26,9 +26,14 @@ namespace Monogame_4_Making_A_Star_Class
 
         }
 
-        public void Update()
+        public void Update(Rectangle window)
         {
             _location.Offset(_speed);
+            if (_location.X < 0)
+            {
+                _location.X = window.Width;
+            }
+
         }
 
         public void Draw(SpriteBatch spriteBatch)
@@ -37,7 +42,22 @@ namespace Monogame_4_Making_A_Star_Class
 
         }
 
+        public Rectangle Location
+        {
+            get { return _location; }
+            set { _location = value; }
+            //we can now get and set the location of the
+            //star from Game1's update
 
+        }
+
+        public int X
+        {
+            
+            get { return _location.X; }
+            set { _location.X = value; }
+
+        }
 
 
 
