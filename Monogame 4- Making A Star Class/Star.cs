@@ -14,15 +14,18 @@ namespace Monogame_4_Making_A_Star_Class
         private Vector2 _speed;
         private Texture2D _texture;
 
+        private Color _color;  //Store the colour of the star in a private field.  We will use this to change the color of the star when it is clicked on.
+
         //It is a programming convention to use an underscore
-       // when declaring private fields in a class in C#.
+        // when declaring private fields in a class in C#.
 
 
-        public Star(Texture2D texture,  Rectangle location, Vector2 speed)
+        public Star(Texture2D texture,  Rectangle location, Vector2 speed, Color color)
         {
             _location = location;
             _texture = texture;
             _speed = speed;
+            _color = color;
 
         }
 
@@ -38,7 +41,7 @@ namespace Monogame_4_Making_A_Star_Class
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            spriteBatch.Draw(_texture, _location, Color.White);
+            spriteBatch.Draw(_texture, _location, _color);
 
         }
 
@@ -57,6 +60,11 @@ namespace Monogame_4_Making_A_Star_Class
             get { return _location.X; }
             set { _location.X = value; }
 
+        }
+
+        public void SetSpeed(Vector2 speed)
+        {
+            _speed = speed;
         }
 
 
