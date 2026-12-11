@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 
 
+
 namespace Monogame_4__Making_A_Star_Class
 {
     public class Game1 : Game
@@ -71,11 +72,9 @@ namespace Monogame_4__Making_A_Star_Class
             shipTexture = Content.Load<Texture2D>("Images/enterprise");
             starTexture = Content.Load<Texture2D>("Images/circle");
 
-
             star1 = new Star(starTexture, new Rectangle(100, 100, 2, 2), new Vector2(-2, 0), Color.White);
 
             stars = new List<Star>();
-
 
             for (int i = 0; i < 150; i++)
             {
@@ -85,28 +84,29 @@ namespace Monogame_4__Making_A_Star_Class
 
                 int size;
                 int speed;
-                Color starColor;
+                float opacity;
 
-                // Create faraway stars (more stars in the background)
+                // Create more small and faraway stars
                 if (i < 110)
                 {
                     size = 2;
                     speed = 1;
-                    starColor = Color.White * 0.3f; // Makes stars dimmer
+                    opacity = 0.3f;
                 }
                 else
                 {
-                    // Create nearby stars (fewer stars in the foreground)
+                    // Create fewer large and nearby stars
                     size = 5;
                     speed = 5;
-                    starColor = Color.White; // Keeps stars fully bright
+                    opacity = 1.0f;
                 }
 
-                // Create a rectangle using the star's position and size
                 Rectangle star = new Rectangle(x, y, size, size);
 
-                // Add the new star to the list with its texture, position, speed, and opacity
-                stars.Add(new Star(starTexture, star, new Vector2(-speed, 0), starColor));
+                Color starColor = Color.White;
+
+                stars.Add(new Star(starTexture, star, new Vector2(-speed, 0), starColor * opacity));
+
             }
         }
 
